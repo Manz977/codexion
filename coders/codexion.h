@@ -82,6 +82,23 @@ typedef struct s_sim
 	pthread_mutex_t	print_lock;
 }	t_sim;
 
-int	parse_args(int argc, char **argv, t_sim *sim);
+int		parse_args(int argc, char **argv, t_sim *sim);
+long	get_time_ms(void);
+int		sim_is_over(t_sim *sim);
+void	precise_sleep(t_sim *sim, long ms);
+void	log_action(t_sim *sim, int id, const char *action);
+void	log_burnout(t_sim *sim, int id);
+int		init_sim(t_sim *sim);
+void	cleanup_sim(t_sim *sim);
+void	destroy_dongles(t_dongle *dongles, int count);
+void	destroy_coders(t_coder *coders, int count);
+void	*coder_routine(void *arg);
+void	*monitor_routine(void *arg);
+int		dongle_take(t_dongle *d, t_sim *sim, t_coder *coder);
+void	dongle_release(t_dongle *d, long cooldown);
+void	heap_push(t_heap *h, int coder_id, long key);
+void	heap_remove(t_heap *h, int coder_id);
+int		heap_min_id(t_heap *h);
+long	scheduler_key(t_sim *sim, t_coder *coder, t_dongle *dongle);
 
 #endif
